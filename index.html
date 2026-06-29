@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3157d8">
+  <title>StudyHero</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-route="home">
+  <header class="topbar">
+    <button class="icon" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="#home"><img src="assets/icon.svg" alt=""><b>Study<span>Hero</span></b></a>
+    <button class="icon" id="notifyBtn" aria-label="Reminders">🔔</button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <a href="#home" data-page="home" class="active">Plan</a>
+    <a href="#tasks" data-page="tasks">Tasks</a>
+    <a href="#study" data-page="study">Study</a>
+    <a href="#progress" data-page="progress">Progress</a>
+  </nav>
+
+  <main>
+    <section class="home" id="homePage">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Learn smart. Stay organized. Achieve more.</p>
+          <h1>StudyHero</h1>
+          <p class="lead">Your personal study assistant for homework, deadlines, notes, flashcards and motivation.</p>
+          <div class="actions"><button class="primary" data-add-task>Add Task</button><button class="ghost" id="installBtn" hidden>Install</button></div>
+        </div>
+        <div class="mascot image-mascot" aria-hidden="true"><img src="assets/hero-student.png" alt=""></div>
+      </div>
+      <div class="grid three">
+        <section class="card"><div class="card-head"><div><small>Smart planner</small><h2>Today</h2></div><button class="round" data-add-task>+</button></div><div id="todayList" class="list"></div></section>
+        <section class="card"><small>Study mode</small><h2>Tools</h2><div class="tools"><button data-jump="cards">▣<b>Cards</b></button><button data-jump="quiz">✓<b>Quiz</b></button><button data-jump="notes">≡<b>Notes</b></button></div></section>
+        <section class="card"><div class="card-head"><div><small>Weekly goal</small><h2>Progress</h2></div><strong id="percent">0%</strong></div><div class="bar"><i id="bar"></i></div><p id="progressText">Start with your first task.</p></section>
+      </div>
+    </section>
+
+    <section class="page" id="tasksPage"><div class="page-title"><div><small>Task manager</small><h2>Homework and deadlines</h2></div><button class="primary compact" data-add-task>New</button></div><div class="filters"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="open">Open</button><button class="chip" data-filter="done">Done</button></div><div id="allTasks" class="list big"></div></section>
+
+    <section class="page" id="studyPage"><div class="page-title"><div><small>Study smarter</small><h2>Notes, flashcards, quiz</h2></div></div><div class="grid study"><section class="card" id="notes"><h3>Notes</h3><textarea id="notesBox" placeholder="Formulas, ideas, rules..."></textarea></section><section class="card" id="cards"><div class="card-head"><h3>Flashcards</h3><button class="round" id="flipBtn">↻</button></div><div class="flash"><small id="cardSide">Question</small><b id="cardText"></b></div><form id="cardForm"><input id="q" placeholder="Question" required><input id="a" placeholder="Answer" required><button class="ghost">Add</button></form></section><section class="card" id="quiz"><h3>Mini Quiz</h3><p id="quizQ"></p><div class="actions"><button class="ghost" data-quiz="show">Answer</button><button class="primary compact" data-quiz="next">Next</button></div><p class="answer" id="quizA"></p></section></div></section>
+
+    <section class="page" id="progressPage"><div class="page-title"><div><small>Track your progress</small><h2>Your study superpower</h2></div></div><div class="grid three stats"><article><b id="doneStat">0</b><span>done</span></article><article><b id="openStat">0</b><span>open</span></article><article><b id="cardStat">0</b><span>cards</span></article></div><section class="card note"><h3>Be organized. Be focused. Be your own hero!</h3><p>One small step every day becomes a strong habit.</p></section></section>
+  </main>
+
+  <dialog id="taskDialog"><form id="taskForm" method="dialog" class="modal"><div class="card-head"><h2>New Task</h2><button class="round" value="cancel">×</button></div><label>Title<input id="title" required placeholder="Math Homework"></label><label>Subject<input id="subject" placeholder="Math"></label><label>Time<input id="time" type="time"></label><label>Color<select id="color"><option value="blue">Blue</option><option value="green">Green</option><option value="pink">Pink</option><option value="yellow">Yellow</option></select></label><button class="primary">Save</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
